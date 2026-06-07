@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Boys: Tanay, Anshuman & Anant</title>
+    <style>
+         :root {
+            --primary: #ff3366;
+            --secondary: #00f2fe;
+            --bg: #0a0a12;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0a0a12 100%);
+            min-height: 100vh;
+        }
+        /* Header Styles */
+        
+        header {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: #8a8a9e;
+        }
+        /* Main Content Grid */
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .squad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+        /* Glassmorphism Cards */
+        
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.15);
+            border-color: rgba(0, 242, 254, 0.4);
+        }
+        
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #222, #444);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .role {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .traits {
+            list-style: none;
+            color: #b3b3cc;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        /* Interactive Feature: Friendship Calculator */
+        
+        .interactive-section {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 1.5rem;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.5);
+        }
+        
+        .meter-container {
+            width: 100%;
+            max-width: 500px;
+            background: #222;
+            height: 25px;
+            border-radius: 20px;
+            margin: 2rem auto 1rem;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .meter-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff3366, #00f2fe);
+            transition: width 2s cubic-bezier(0.1, 0.8, 0.3, 1);
+        }
+        
+        #meter-score {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        /* Dynamic Memory Wall */
+        
+        .memory-wall {
+            margin-bottom: 5rem;
+        }
+        
+        .memory-input-area {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .memory-btn {
+            background: var(--secondary);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .wall-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .memory-card {
+            background: #111122;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: #555566;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TANAY • ANSHUMAN • ANANT</h1>
+        <p>Ham Teen Dost Bhai, Teen ke Teeno Tabahi</p>
+    </header>
+
+    <div class="container">
+
+        <section class="squad-grid">
+            <div class="card">
+                <div class="avatar">👑</div>
+                <h2>Tanay</h2>
+                <div class="role">The OG/ Creator</div>
+                <ul class="traits">
+                    <li>⚡ Codes the chaos</li>
+                    <li>🎸 Always Brings Ideas</li>
+                    <li>🗣️ Always starts the group plans</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="avatar">🧠</div>
+                <h2>Anshuman</h2>
+                <div class="role">The Strategist</div>
+                <ul class="traits">
+                    <li>🎯 Master of clutch moments</li>
+                    <li>🧊 Always Calm & Innocent</li>
+                    <li>💬 All bad things happens with him</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="avatar">🚀</div>
+                <h2>Anant</h2>
+                <div class="role">The Wildcard</div>
+                <ul class="traits">
+                    <li>🍕 Unmatched Desi vibe</li>
+                    <li>💯% Free Fire Paglu</li>
+                    <li>🔥 Mostest Over Hyper in Group </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="interactive-section">
+            <h2>The Brotherhood Sync Tester</h2>
+            <p>Click below to calculate our current friendship chemistry level based on real-time cosmic data.</p>
+            <button class="btn" onclick="testSync()">Sync Brotherhood</button>
+            <div class="meter-container" id="meterContainer">
+                <div class="meter-bar" id="meterBar"></div>
+            </div>
+            <div id="meter-score"></div>
+        </section>
+
+        <section class="memory-wall">
+            <h2 style="text-align: center; margin-bottom: 1.5rem;">The Live Memory Wall</h2>
+            <p style="text-align: center; color: #8a8a9e; margin-bottom: 2rem;">Add an inside joke or memory right now to update the wall!</p>
+
+            <div class="memory-input-area">
+                <input type="text" id="memoryInput" placeholder="Remember when we...">
+                <button class="memory-btn" onclick="addMemory()">Add Note</button>
+            </div>
+
+            <div class="wall-grid" id="wallGrid">
+                <div class="memory-card">"Navratri Time Prem Nagar Incident will be remember forever"</div>
+                <div class="memory-card">"Playing Free Fire and Bunk Maths tution was very epic Moments for us."</div>
+                <div class="memory-card">"Sit at Amrit Vatica, Eat stuffs, and talk nonsense are use to be our meetup."</div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        Designed with ⚡ by Tanay for the best crew alive. &copy; 2026
+    </footer>
+
+    <script>
+        // Interactive friendship test feature
+        function testSync() {
+            const container = document.getElementById('meterContainer');
+            const bar = document.getElementById('meterBar');
+            const score = document.getElementById('meter-score');
+
+            container.style.display = 'block';
+            bar.style.width = '0%';
+            score.innerText = "Analyzing dynamic wavelengths...";
+
+            setTimeout(() => {
+                // Generates a cool high number because obviously you guys are close
+                const randomScore = Math.floor(Math.random() * 6) + 95;
+                bar.style.width = randomScore + '%';
+
+                setTimeout(() => {
+                    score.innerText = `🚨 SYSTEM OVERLOAD: Friendship Chemistry at ${randomScore}%! Unstoppable.`;
+                }, 2000);
+            }, 100);
+        }
+
+        // Live memory adding feature
+        function addMemory() {
+            const input = document.getElementById('memoryInput');
+            const grid = document.getElementById('wallGrid');
+
+            if (input.value.trim() !== "") {
+                const newCard = document.createElement('div');
+                newCard.className = 'memory-card';
+                newCard.innerText = `"${input.value}"`;
+
+                // Insert at the front of the list
+                grid.insertBefore(newCard, grid.firstChild);
+                input.value = "";
+            } else {
+                alert("Type something out first, bro!");
+            }
+        }
+    </script>
+</body>
+
+</html>
